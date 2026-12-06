@@ -63,7 +63,22 @@ void deleteNode(int position,Node* &head){
     if(position==1){
        Node *temp=head;
        head=head->next;
+       temp->next=NULL;
         delete temp;
+    }
+
+    else {
+        Node*curr= head;
+        Node*prev=NULL;
+        int count=1;
+        while(count<position){
+            prev=curr;
+            curr=curr->next;
+            count++;
+        }
+        prev->next=curr->next;
+        curr->next==NULL;
+        delete curr;
     }
 }
 
